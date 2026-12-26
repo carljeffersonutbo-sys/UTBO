@@ -1,64 +1,42 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+document.getElementById("signupForm")
+.addEventListener("submit", function(event) {
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  updateProfile
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+    event.preventDefault();
 
-// FIREBASE CONFIGURATION
-const firebaseConfig = {
-  apiKey: "AIzaSyD64INVYtfAUo8SRdGrf8S_X5FUVLr7kFE",
-  authDomain: "ogbog-7e880.firebaseapp.com",
-  projectId: "ogbog-7e880",
-  storageBucket: "ogbog-7e880.firebasestorage.app",
-  messagingSenderId: "608088867499",
-  appId: "1:608088867499:web:db72005f44c2e4c5726dee",
-  measurementId: "G-3SF9DZL9C9"
-};
+    // Get user information
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-// INITIALIZE FIREBASE
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+    const message = document.getElementById("message");
 
-// SIGN UP FORM
-const signupForm = document.getElementById("signupForm");
-const message = document.getElementById("message");
-const signupButton = document.getElementById("signupButton");
+    // Check empty fields
+    if (!name || !email || !password || !confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Please fill in all fields!";
+        return;
+    }
 
-signupForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+    // Check password
+    if (password.length < 6) {
+        message.style.color = "red";
+        message.textContent = "Password must be at least 6 characters!";
+        return;
+    }
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+    // Confirm password
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
 
-  signupButton.disabled = true;
-  signupButton.textContent = "CREATING ACCOUNT...";
+    // Success message
+    message.style.color = "green";
+    message.textContent = "Welcome, " + name + "! Sign up successful!";
 
-  try {
-    // CREATE USER ACCOUNT
-    const userCredential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+    document.getElementById("signupForm").reset();
 
-    // SAVE CUSTOMER NAME TO PROFILE
-    await updateProfile(userCredential.user, {
-      displayName: name
-    });
-
-    message.textContent = "Welcome to LUXORA! Account created successfully.";
-
-    signupForm.reset();
-
-  } catch (error) {
-    message.textContent = error.message;
-
-  } finally {
-    signupButton.disabled = false;
-    signupButton.textContent = "CREATE ACCOUNT";
-  }
 });
