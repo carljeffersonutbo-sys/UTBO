@@ -1,30 +1,64 @@
 
-// BUY NOW BUTTON
-function buy(product) {
-  alert(
-    "Thank you for choosing " + product +
-    "! Please contact LUXORA to complete your order."
-  );
-}
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyD64INVYtfAUo8SRdGrf8S_X5FUVLr7kFE",
+  authDomain: "ogbog-7e880.firebaseapp.com",
+  projectId: "ogbog-7e880",
+  storageBucket: "ogbog-7e880.firebasestorage.app",
+  messagingSenderId: "608088867499",
+  appId: "1:608088867499:web:db72005f44c2e4c5726dee",
+  measurementId: "G-3SF9DZL9C9"
+};
+
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 // SIGN UP FORM
-document.getElementById("signupForm").addEventListener("submit", function(event) {
+const signupForm = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const signupButton = document.getElementById("signupButton");
 
+signupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  if (password.length < 8) {
-    alert("Password must contain at least 8 characters.");
-    return;
+  signupButton.disabled = true;
+  signupButton.textContent = "CREATING ACCOUNT...";
+
+  try {
+    // CREATE USER ACCOUNT
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    // SAVE CUSTOMER NAME TO PROFILE
+    await updateProfile(userCredential.user, {
+      displayName: name
+    });
+
+    message.textContent = "Welcome to LUXORA! Account created successfully.";
+
+    signupForm.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+
+  } finally {
+    signupButton.disabled = false;
+    signupButton.textContent = "CREATE ACCOUNT";
   }
-
-  alert(
-    "Welcome to LUXORA, " + name +
-    "!\nYour registration form has been submitted."
-  );
-
-  this.reset();
 });
