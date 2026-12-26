@@ -1,0 +1,30 @@
+
+// BUY NOW BUTTON
+function buy(product) {
+  alert(
+    "Thank you for choosing " + product +
+    "! Please contact LUXORA to complete your order."
+  );
+}
+
+// SIGN UP FORM
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if (password.length < 8) {
+    alert("Password must contain at least 8 characters.");
+    return;
+  }
+
+  alert(
+    "Welcome to LUXORA, " + name +
+    "!\nYour registration form has been submitted."
+  );
+
+  this.reset();
+});
